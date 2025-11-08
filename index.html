@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Navyasri Masuram — Portfolio</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <meta name="description" content="Portfolio of Navyasri Masuram — UI/Graphic Designer & Frontend Developer" />
+    <style>
+        :root {
+            --bg: #0f1724;
+            /* dark */
+            --card: #0b1220;
+            --muted: #9aa4b2;
+            --accent: #ff6b81;
+            --accent-2: #6b8cff;
+            --glass: rgba(255, 255, 255, 0.04);
+            --radius: 16px;
+            --max: 1100px;
+            color-scheme: dark;
+            color: #e6eef8;
+            font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            background: linear-gradient(180deg, var(--bg), #071025);
+        }
+
+        .container {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 28px
+        }
+
+        /* Header / Nav */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0
+        }
+
+        .brand {
+            display: flex;
+            gap: 12px;
+            align-items: center
+        }
+
+        .logo {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 18px
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-size: 18px
+        }
+
+        nav {
+            display: flex;
+            gap: 14px;
+            align-items: center
+        }
+
+        nav a {
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 600
+        }
+
+        .btn {
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            padding: 10px 14px;
+            border-radius: 10px;
+            color: white;
+            text-decoration: none;
+            font-weight: 700
+        }
+
+        /* Hero */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 28px;
+            align-items: center;
+            padding: 36px 0
+        }
+
+        .intro h2 {
+            margin: 0;
+            font-size: 28px
+        }
+
+        .intro p {
+            color: var(--muted);
+            margin-top: 10px;
+            line-height: 1.6
+        }
+
+        .actions {
+            margin-top: 18px;
+            display: flex;
+            gap: 12px
+        }
+
+        .avatar {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent);
+            padding: 22px;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px
+        }
+
+        .avatar svg {
+            width: 180px;
+            height: 180px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #0b1220, rgba(255, 255, 255, 0.02));
+            padding: 18px
+        }
+
+        .contact-mini {
+            font-size: 13px;
+            color: var(--muted);
+            text-align: center
+        }
+
+        /* Sections */
+        section.card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-top: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.03)
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px
+        }
+
+        .skill {
+            padding: 12px;
+            border-radius: 10px;
+            background: var(--glass);
+            font-weight: 600;
+            text-align: center
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 24px
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 8px;
+            bottom: 8px;
+            width: 2px;
+            background: linear-gradient(180deg, var(--accent), var(--accent-2));
+            opacity: 0.6
+        }
+
+        .job {
+            position: relative;
+            padding: 14px 0 14px 22px
+        }
+
+        .job::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 22px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent)
+        }
+
+        .job h4 {
+            margin: 0
+        }
+
+        .job p {
+            margin: 6px 0;
+            color: var(--muted)
+        }
+
+        /* Projects */
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px
+        }
+
+        .project {
+            border-radius: 12px;
+            overflow: hidden;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.02));
+            padding: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.03)
+        }
+
+        .project h5 {
+            margin: 8px 0
+        }
+
+        .project .meta {
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        .project .view {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            text-decoration: none;
+            color: inherit;
+            font-weight: 700
+        }
+
+        /* contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 18px
+        }
+
+        form input,
+        form textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            background: transparent;
+            color: inherit
+        }
+
+        form button {
+            margin-top: 8px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            border: none;
+            padding: 12px 14px;
+            border-radius: 10px;
+            color: white;
+            font-weight: 700
+        }
+
+        footer {
+            padding: 24px 0;
+            text-align: center;
+            color: var(--muted)
+        }
+
+        /* Responsive */
+        @media (max-width:980px) {
+            .hero {
+                grid-template-columns: 1fr
+            }
+
+            .projects {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media (max-width:620px) {
+            nav {
+                display: none
+            }
+
+            .projects {
+                grid-template-columns: 1fr
+            }
+
+            .grid-3 {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="brand">
+                <div class="logo">NM</div>
+                <div>
+                    <h1>Navyasri Masuram</h1>
+                    <div style="font-size:12px;color:var(--muted)">Hyderabad, Telangana • UI/Graphic Designer</div>
+                </div>
+            </div>
+            <nav>
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#experience">Experience</a>
+                <a href="#contact" class="btn">Contact</a>
+            </nav>
+        </header>
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="intro">
+                <h2>Hi, I'm <span
+                        style="background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent">Navyasri
+                        Masuram</span></h2>
+                <p>I’m a creative and detail-oriented Graphic & UI Designer skilled in Canva, Figma, and Photoshop. I
+                    build responsive, user-friendly web experiences and customize WordPress themes to match brand
+                    vision.</p>
+                <div class="actions">
+                    <a href="#projects" class="btn">View My Work</a>
+                    <a href="UX designer.pdf" class="btn"
+                        style="background:transparent;border:1px solid rgba(255,255,255,0.06);">Download Resume</a>
+                </div>
+
+                <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+                    <div class="card" style="flex:1;min-width:180px;padding:12px">
+                        <strong>Location</strong>
+                        <div style="color:var(--muted);margin-top:6px">Hyderabad, Telangana</div>
+                    </div>
+                    <div class="card" style="width:220px;padding:12px">
+                        <strong>Email</strong>
+                        <div style="color:var(--muted);margin-top:6px">navyasrimasuram814@gmail.com</div>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="avatar">
+                <!-- simple illustrative avatar -->
+                <img src="Navyasri_pc.jpg" alt="Navyasri Masuram"
+                    style="width:180px;height:180px;border-radius:50%;object-fit:cover;border:3px solid #ff6b81;">
+                <div style="text-align:center">
+                    <div style="font-weight:700">Navyasri Masuram</div>
+                    <div style="font-size:13px;color:var(--muted);margin-top:6px">• UI/Graphic Designer • Frontend
+                        Developer</div>
+                </div>
+                <div class="contact-mini">• <a href="https://www.linkedin.com/in/navyasri-masuram-4a9538255/"
+                        style="color:inherit;">LinkedIn</a> •
+                    <a href="https://github.com/Navyasri84" style="color:inherit;">GitHub</a> •
+                    (91) 93906-54161<br> •
+                    <a href="https://www.instagram.com/beijingbites_litbox?igsh=MTF3aWt4MHVva2FlYw=="
+                        style="color:inherit;text-decoration:underline">@beijingbites_litbox</a> • <a
+                        href="https://www.instagram.com/dreamy_stories26?utm_source=qr&igsh=MTcwa2piOGVwejd0Mg=="
+                        style="color:inherit;text-decoration:underline">@dreamy_stories26</a>
+                </div>
+            </aside>
+        </section>
+
+        <!-- ABOUT & SKILLS -->
+        <section id="about" class="card">
+            <div style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap">
+                <div style="flex:1;min-width:260px">
+                    <h3>About Me</h3>
+                    <p style="color:var(--muted)">I’m a Graphic & UI Designer with hands-on experience
+                        in WordPress theme customization, UI enhancement, responsive layouts, and front-end development.
+                        I combine visual design and code to build clean interfaces that solve real problems.</p>
+                    <ul style="color:var(--muted);padding-left:18px;margin-top:8px">
+                        <li>Canva, Figma, Photoshop, WordPress</li>
+                        <li>HTML, CSS, SCSS, Bootstrap, Tailwind, JavaScript, jQuery</li>
+                        <li>VSCode, Replit</li>
+                    </ul>
+                </div>
+
+                <div style="width:360px">
+                    <h4>Skills</h4>
+                    <div class="grid-3" style="margin-top:10px">
+                        <div class="skill">Figma</div>
+                        <div class="skill">Canva</div>
+                        <div class="skill">Photoshop</div>
+                        <div class="skill">HTML & CSS</div>
+                        <div class="skill">JavaScript</div>
+                        <div class="skill">WordPress</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section id="experience" class="card">
+            <h3>Experience</h3>
+            <div class="timeline">
+                <div class="job">
+                    <h4>WordPress Freelancer • Livetrip.in</h4>
+                    <div style="color:var(--muted);font-size:13px">Nov 2025 – Present • Remote</div>
+                    <p>Customizing themes, fixing UI bugs, designing travel content to improve SEO and user engagement,
+                        and collaborating with clients to deliver responsive websites.</p>
+                </div>
+
+                <div class="job">
+                    <h4>UI Developer Intern • Moodle India Pvt. Ltd.</h4>
+                    <div style="color:var(--muted);font-size:13px">Jun 2025 – Present • Hyderabad (Begumpet)</div>
+                    <p>Completed Moodle Academy UI Development certification; built projects using HTML, CSS, JS, PHP,
+                        and SQL; currently working on theme customization and UI enhancements.</p>
+                </div>
+
+                <div class="job">
+                    <h4>Web Development Intern • TwiLearn EduTech Pvt. Ltd.</h4>
+                    <div style="color:var(--muted);font-size:13px">Jun – Aug 2023 • Remote</div>
+                    <p>Built responsive layouts and 3 mini projects focused on interactive interfaces using HTML, CSS,
+                        and JavaScript.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects" class="card">
+            <h3>Projects</h3>
+            <div class="projects" style="margin-top:12px">
+                <article class="project">
+                    <h5>Online Message Application</h5>
+                    <div class="meta">Real-time messaging web app — HTML, CSS, Bootstrap, JS, PHP, MySQL</div>
+                    <p style="margin-top:8px;color:var(--muted)">A responsive messaging app with authentication and
+                        real-time like UX (polling-based demo). Includes clean UI and form validations.</p>
+                    <a class="view" href="https://github.com/Navyasri84/Online_message_application">View
+                        Project</a>
+                </article>
+
+                <article class="project">
+                    <h5>Job Application Portal</h5>
+                    <div class="meta">HTML, CSS, Bootstrap, JS</div>
+                    <p style="margin-top:8px;color:var(--muted)">A dynamic portal where users can post, edit, and apply
+                        for jobs. Focus on accessibility and mobile-first layout.</p>
+                    <a class="view" href="https://github.com/Navyasri84/Job_Application_Portal" >View
+                        Project</a>
+                </article>
+
+                <article class="project">
+                    <h5>Coffee Shop Webpage</h5>
+                    <div class="meta">HTML, CSS, JS</div>
+                    <p style="margin-top:8px;color:var(--muted)">Cafe landing page showcasing menu and smooth navigation
+                        with responsive mobile behavior.</p>
+                    <a class="view" href="https://a419c74b-9346-49a3-b8da-c6c2ec83aef3-00-2mr82tthy0rtb.sisko.replit.dev/">View
+                        Project</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- DESIGN SHOWCASE -->
+        <section class="card">
+            <h3>Design Showcase</h3>
+            <p style="color:var(--muted)">A curated PDF showcasing my design samples, branding work, and layouts. Open
+                or download to view full-size designs.</p>
+            <div style="margin-top:12px;display:flex;gap:12px;flex-wrap:wrap;">
+                <div>
+                    <a href="Design-sample.pdf" download class="btn"
+                        style="display:inline-block; margin-bottom:12px">Download Design
+                        PDF</a>
+                    <div style="margin-bottom: 12px;">
+                        Instagram:
+                    </div>
+                    <div style="display: flex;gap:12px;flex-wrap:wrap"><a class="btn"
+                            href="https://www.instagram.com/beijingbites_litbox?igsh=MTF3aWt4MHVva2FlYw=="
+                            style="color:inherit;text-decoration:underline;display:block;">@beijingbites_litbox</a>
+                        <a class="btn"
+                            href="https://www.instagram.com/dreamy_stories26?utm_source=qr&igsh=MTcwa2piOGVwejd0Mg=="
+                            style="color:inherit;text-decoration:underline;display:block; ">@dreamy_stories26</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EDUCATION & CERTIFICATIONS -->
+        <section class="card" style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start">
+            <div style="flex:1;min-width:260px">
+                <h3>Education</h3>
+                <div style="color:var(--muted);margin-top:8px">
+                    <strong>B.Tech - Civil Engineering (2022)</strong><br />Aurora's Technological and Research
+                    Institute — CGPA: 7.30
+                </div>
+                <div style="color:var(--muted);margin-top:8px">
+                    <strong>Intermediate (MPC, 2018)</strong><br />Gouthami Junior College — CGPA: 9.72
+                </div>
+                <div style="color:var(--muted);margin-top:8px">
+                    <strong>SSC (2016)</strong><br />ZPHS High School — CGPA: 8.80
+                </div>
+            </div>
+
+            <div style="width:360px">
+                <h3>Certifications</h3>
+                <ul style="color:var(--muted);padding-left:18px">
+                    <li>Introduction to HTML & SQL — SoloLearn</li>
+                    <li>Learn CSS for Beginners — Udemy</li>
+                    <li>Front-End Development — Coursera</li>
+                    <li>Responsive Design — University of Michigan (Coursera)</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ACHIEVEMENTS -->
+        <section class="card">
+            <h3>Accomplishments & Activities</h3>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">
+                <div style="background:var(--glass);padding:12px;border-radius:10px">Led a team of 3 in final year
+                    academic project</div>
+                <div style="background:var(--glass);padding:12px;border-radius:10px">Merit Certificate & Cash Prize in
+                    SSC Board Exam</div>
+                <div style="background:var(--glass);padding:12px;border-radius:10px">1st Rank — State Level Hindi Exam
+                </div>
+                <div style="background:var(--glass);padding:12px;border-radius:10px">2nd Prize — Classical Dance
+                    (District Level)</div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="card">
+            <h3>Contact</h3>
+            <div class="contact-grid" style="margin-top:12px">
+                <div>
+                    <p style="color:var(--muted)">I’m open to freelance work and collaborations. If you have a project
+                        or opportunity, let’s talk!</p>
+                    <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px;color:var(--muted)">
+                        <div><strong>Email:</strong> navyasrimasuram814@gmail.com</div>
+                        <div><strong>Phone:</strong> +91 93906-54161</div>
+                        <div><strong>Languages:</strong> English, Telugu</div>
+                        <div><strong>Hobbies:</strong> Listening to music, Art & Crafting</div>
+                        <div style="margin-top:8px">Instagram: <a
+                                href="https://www.instagram.com/beijingbites_litbox?igsh=MTF3aWt4MHVva2FlYw=="
+                                style="color:inherit;text-decoration:underline">@beijingbites_litbox</a> • <a
+                                href="https://www.instagram.com/dreamy_stories26?utm_source=qr&igsh=MTcwa2piOGVwejd0Mg=="
+                                style="color:inherit;text-decoration:underline">@dreamy_stories26</a></div>
+                    </div>
+                </div>
+
+                
+            </div>
+        </section>
+
+        <footer>
+            © <span id="year"></span> Navyasri Masuram • <a
+                href="https://www.linkedin.com/in/navyasri-masuram-4a9538255/"
+                style="color:var(--muted);text-decoration:underline">LinkedIn</a> • <a
+                href="https://github.com/Navyasri84" style="color:var(--muted);text-decoration:underline">GitHub</a> •
+            <a href="https://www.instagram.com/beijingbites_litbox?igsh=MTF3aWt4MHVva2FlYw=="
+                style="color:var(--muted);text-decoration:underline">@beijingbites_litbox</a> • <a
+                href="https://www.instagram.com/dreamy_stories26?utm_source=qr&igsh=MTcwa2piOGVwejd0Mg=="
+                style="color:var(--muted);text-decoration:underline">@dreamy_stories26</a>
+        </footer>
+    </div>
+</body>
+
+</html>
